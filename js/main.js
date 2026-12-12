@@ -14,7 +14,6 @@ $(function(){
     });
   });
   $('#site-footer').load('partials/footer.html');
-  $('.bar span').each(function(){$(this).animate({width:$(this).data('w')+'%'},900);});
   $('a[href^="#"]').on('click',function(e){
     var el=$($(this).attr('href'));
     if(el.length){e.preventDefault();$('html,body').animate({scrollTop:el.offset().top-70},400);}
