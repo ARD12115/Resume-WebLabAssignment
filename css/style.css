@@ -6,8 +6,10 @@
   --muted:#8a8f98;
   --line:#d0d6e0;
   --accent:#5e6ad2;
+  --accent-hover:#828fff;
   --accent-ink:#ffffff;
   --soft:#ffffff;
+  --focus-ring:0 4px 12px rgba(0,0,0,0.1);
   --r:6px;
 }
 [data-theme=dark]{
@@ -18,8 +20,10 @@
   --muted:#8a8f98;
   --line:rgba(255,255,255,0.05);
   --accent:#5e6ad2;
+  --accent-hover:#828fff;
   --accent-ink:#ffffff;
   --soft:rgba(255,255,255,0.02);
+  --focus-ring:0 4px 12px rgba(255,255,255,0.08);
   --r:6px;
 }
 *{box-sizing:border-box}
@@ -31,9 +35,9 @@ h2{font-size:1.5rem;letter-spacing:-0.288px}
 h3{font-size:1.25rem;font-weight:590;letter-spacing:-0.24px}
 p{margin:0 0 1em;color:var(--muted)}
 a{color:var(--accent);text-decoration:none}
-a:hover{color:#828fff}
+a:hover{color:var(--accent-hover)}
 img{max-width:100%;display:block}
-:focus-visible{outline:none;box-shadow:0 0 0 1px var(--accent),0 4px 12px rgba(0,0,0,0.1);outline-offset:2px}
+:focus-visible{outline:none;box-shadow:0 0 0 1px var(--accent),var(--focus-ring);outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 section{padding:80px 0}
 .muted{color:var(--muted)}
@@ -42,16 +46,16 @@ header.site{position:sticky;top:0;background:var(--surface);border-bottom:1px so
 .brand{font-weight:510;text-decoration:none;color:var(--ink);font-feature-settings:'cv01','ss03'}
 #nav{display:flex;gap:12px;align-items:center}
 #nav a{padding:8px 14px;border-radius:var(--r);text-decoration:none;color:var(--muted);font-size:13px;font-weight:510}
-#nav a:hover{color:var(--ink)}#nav a.active{background:rgba(255,255,255,0.02);color:var(--ink)}
+#nav a:hover{color:var(--ink)}#nav a.active{background:var(--soft);color:var(--ink)}
 .icon-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:var(--r);padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:510}
 #menu-btn{display:none}
 .hero{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center;padding:96px 0 64px}
 .hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:510;letter-spacing:-1.056px;color:var(--ink)}
 .hero p.lead{font-size:1.13rem;line-height:1.6;color:var(--muted);max-width:42ch;margin-bottom:24px}
 .avatar{width:160px;height:160px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:3rem;font-weight:510;color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r);background:rgba(255,255,255,0.02);color:var(--ink);text-decoration:none;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;font-weight:510}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r);background:var(--soft);color:var(--ink);text-decoration:none;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;font-weight:510}
 .btn.brand{background:var(--accent);color:var(--accent-ink);border:none}
-.btn.brand:hover{background:#828fff}
+.btn.brand:hover{background:var(--accent-hover)}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
